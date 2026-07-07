@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Verse & Prose — Premium Bookstore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#fafaf9;
+  --surface:#f4f4f2;
+  --border:#e8e8e5;
+  --accent:#1a1a1a;
+  --accent2:#6b6b6b;
+  --text:#1a1a1a;
+  --muted:#9a9a9a;
+  --card:#ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Jost',sans-serif;font-weight:300}
+
+nav{padding:1.5rem 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);background:var(--bg);z-index:100;position:relative}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;letter-spacing:0.05em;color:var(--accent)}
+.nav-center{display:flex;gap:2.5rem;list-style:none}
+.nav-center a{color:var(--muted);text-decoration:none;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.2s;font-family:'Jost',sans-serif}
+.nav-center a:hover{color:var(--text)}
+.nav-right{display:flex;align-items:center;gap:1.5rem}
+.nav-icon{color:var(--muted);text-decoration:none;font-size:0.8rem;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:color 0.2s;background:none;border:none;font-family:'Jost',sans-serif;font-weight:300}
+.nav-icon:hover{color:var(--text)}
+.cart-count{background:var(--text);color:var(--bg);font-size:0.65rem;border-radius:50%;width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;margin-left:4px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:80vh;border-bottom:1px solid var(--border);background:linear-gradient(135deg, var(--surface) 0%, var(--bg) 100%)}
+.hero-text{padding:5rem;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--border)}
+.hero-eyebrow{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:400;line-height:1.1;letter-spacing:-0.01em;margin-bottom:1.5rem}
+.hero-title em{font-style:italic;color:var(--muted)}
+.hero-desc{font-size:0.95rem;color:var(--muted);line-height:1.8;max-width:340px;margin-bottom:2.5rem;font-family:'Jost',sans-serif}
+.hero-btns{display:flex;gap:1rem}
+.btn-solid{background:var(--text);color:var(--bg);padding:0.95rem 2.2rem;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:all 0.3s;box-shadow:0 4px 12px rgba(0,0,0,0.05);font-family:'Jost',sans-serif;font-weight:400;border:1px solid var(--text)}
+.btn-solid:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,0.1);background:var(--accent)}
+.btn-line{border:1px solid var(--border);color:var(--text);padding:0.95rem 2.2rem;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:all 0.3s;font-family:'Jost',sans-serif;font-weight:400}
+.btn-line:hover{border-color:var(--text);color:var(--text)}
+.hero-visual{background:var(--surface);display:flex;align-items:center;justify-content:center}
+.hero-img-placeholder{font-family:'Cormorant Garamond',serif;font-size:8rem;color:var(--border);font-weight:300}
+
+/* announce */
+.announce{background:var(--text);color:var(--bg);text-align:center;padding:0.75rem;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;font-family:'Jost',sans-serif}
+
+/* products */
+.products{padding:6rem 5%}
+.products-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3rem}
+.products-title{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;color:var(--accent)}
+.filter-row{display:flex;gap:1.5rem}
+.filter-btn{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);background:none;border:none;cursor:pointer;font-family:'Jost',sans-serif;transition:all 0.2s;padding:0;font-weight:500}
+.filter-btn.active,.filter-btn:hover{color:var(--text);text-decoration:underline}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:3rem}
+.product-card{background:var(--card);border:1px solid var(--border);transition:all 0.3s;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+.product-card:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(0,0,0,0.08);transform:translateY(-4px)}
+.product-img{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--border);margin-bottom:1.5rem;position:relative;overflow:hidden}
+.product-card:hover .product-img{background:#f7f7f7}
+.product-badge{position:absolute;top:1.25rem;left:1.25rem;background:var(--text);color:var(--bg);font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.35rem 0.85rem;font-weight:500}
+.product-badge.sale{background:#d64045}
+.product-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;margin-bottom:0.35rem;color:var(--accent)}
+.product-author{font-size:0.8rem;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.5rem;font-weight:400}
+.product-price{font-size:0.9rem;display:flex;gap:0.75rem;align-items:center;margin-bottom:1.25rem}
+.price-original{color:var(--muted);text-decoration:line-through;font-size:0.85rem}
+.price-sale{color:#d64045;font-weight:600;font-size:0.95rem}
+.product-add{width:100%;margin-top:0.75rem;padding:0.85rem;border:1px solid var(--border);background:transparent;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;transition:all 0.3s;color:var(--text);font-weight:500}
+.product-add:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
+
+/* features strip */
+.features-strip{border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr)}
+.strip-item{padding:2.25rem;border-right:1px solid var(--border);text-align:center;transition:background 0.2s}
+.strip-item:hover{background:var(--surface)}
+.strip-item:last-child{border-right:none}
+.strip-icon{font-size:1.4rem;margin-bottom:0.75rem;color:var(--accent)}
+.strip-title{font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.4rem;font-weight:500}
+.strip-desc{font-size:0.75rem;color:var(--muted);line-height:1.5}
+
+/* testimonial */
+.testimonial{padding:7rem 5%;max-width:750px;margin:0 auto;text-align:center}
+.testimonial-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,3vw,2.2rem);font-style:italic;font-weight:400;line-height:1.6;margin-bottom:2.5rem;color:var(--accent)}
+.testimonial-author{font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.stars{color:var(--accent);letter-spacing:0.1em;margin-bottom:1.5rem;font-size:0.85rem}
+
+/* newsletter */
+.newsletter{background:var(--surface);border-top:1px solid var(--border);padding:6rem 5%;text-align:center}
+.newsletter-title{font-family:'Cormorant Garamond',serif;font-size:2.8rem;margin-bottom:0.85rem;color:var(--accent)}
+.newsletter-sub{font-size:0.9rem;color:var(--muted);margin-bottom:2.5rem;font-family:'Jost',sans-serif}
+.newsletter-form{display:flex;max-width:450px;margin:0 auto;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,0.03)}
+.newsletter-form input{flex:1;padding:1rem 1.5rem;background:transparent;border:none;font-size:0.88rem;font-family:'Jost',sans-serif;color:var(--text);outline:none}
+.newsletter-form button{padding:1rem 2rem;background:var(--text);color:var(--bg);border:none;cursor:pointer;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;font-family:'Jost',sans-serif;transition:all 0.3s;font-weight:500}
+.newsletter-form button:hover{background:#2a2a2a}
+
+footer{padding:4rem 5%;border-top:1px solid var(--border);display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3.5rem;background:var(--surface)}
+.footer-brand{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;margin-bottom:1rem;color:var(--accent)}
+.footer-desc{font-size:0.85rem;color:var(--muted);line-height:1.7;font-family:'Jost',sans-serif}
+.footer-col h4{font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.25rem;font-weight:500;color:var(--text)}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.75rem}
+.footer-col a{font-size:0.85rem;color:var(--muted);text-decoration:none;transition:color 0.2s;font-family:'Jost',sans-serif}
+.footer-col a:hover{color:var(--text)}
+.footer-bottom{border-top:1px solid var(--border);padding:1.5rem 5%;display:flex;justify-content:space-between;font-size:0.78rem;color:var(--muted);font-family:'Jost',sans-serif}
+
+/* cart sidebar */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:200;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.cart-overlay.open{opacity:1;pointer-events:all}
+.cart-panel{position:fixed;right:0;top:0;bottom:0;width:420px;background:var(--bg);border-left:1px solid var(--border);z-index:201;transform:translateX(100%);transition:transform 0.3s;display:flex;flex-direction:column}
+.cart-panel.open{transform:translateX(0)}
+.cart-header{padding:1.5rem 2rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.cart-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--accent)}
+.cart-close{background:none;border:none;font-size:1.35rem;cursor:pointer;color:var(--muted)}
+.cart-body{flex:1;padding:1.5rem;font-size:0.85rem;color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Jost',sans-serif}
+.cart-footer{padding:1.75rem 2rem;border-top:1px solid var(--border)}
+.cart-total{display:flex;justify-content:space-between;font-size:0.9rem;margin-bottom:1.25rem;font-family:'Jost',sans-serif}
+.cart-total strong{font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--accent)}
+.checkout-btn{width:100%;padding:1.1rem;background:var(--text);color:var(--bg);border:none;font-size:0.82rem;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;transition:all 0.3s;font-weight:500}
+.checkout-btn:hover{background:#2a2a2a;transform:translateY(-1px)}
+
+@media(max-width:768px){
+  nav{padding:1rem}
+  .nav-center{display:none}
+  .hero{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .hero-text{padding:3rem 1.5rem}
+  .product-grid{grid-template-columns:1fr 1fr}
+  .features-strip{grid-template-columns:1fr 1fr}
+  footer{grid-template-columns:1fr;gap:2.5rem}
+  .footer-bottom{flex-direction:column;gap:0.75rem}
+  .cart-panel{width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="announce">Free shipping on orders over ₹1,499 — Use code READMORE</div>
+
+<nav>
+  <div class="nav-logo">Verse & Prose</div>
+  <ul class="nav-center">
+    <li><a href="#products">Books</a></li>
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#journal">Journal</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-icon" onclick="toggleCart()">Cart <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Limited Edition Collection — Autumn 2025</div>
+    <h1 class="hero-title">Timeless stories<br><em>for modern minds.</em></h1>
+    <p class="hero-desc">Curated literary masterpieces, thoughtfully designed editions, and rare finds for discerning readers who value substance over spectacle.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-solid">Browse collection</a>
+      <a href="#about" class="btn-line">Our philosophy</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img-placeholder">◎</div>
+  </div>
+</div>
+
+<div class="products" id="products">
+  <div class="products-header">
+    <div class="products-title">Curated selection</div>
+    <div class="filter-row">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Fiction</button>
+      <button class="filter-btn">Non-fiction</button>
+      <button class="filter-btn">Poetry</button>
+      <button class="filter-btn">Art & Design</button>
+    </div>
+  </div>
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-img">B<div class="product-badge">New</div></div>
+      <div class="product-author">Virginia Woolf</div>
+      <div class="product-name">To the Lighthouse</div>
+      <div class="product-price">₹1,299</div>
+      <button class="product-add" onclick="addToCart()">Add to cart</button>
+    </div>
+    <div class="product-card">
+      <div class="product-img">B<div class="product-badge">Bestseller</div></div>
+      <div class="product-author">George Orwell</div>
+      <div class="product-name">1984</div>
+      <div class="product-price">₹899</div>
+      <button class="product-add" onclick="addToCart()">Add to cart</button>
+    </div>
+    <div class="product-card">
+      <div class="product-img">B<div class="product-badge sale">Sale</div></div>
+      <div class="product-author">Herman Hesse</div>
+      <div class="product-name">Siddhartha</div>
+      <div class="product-price"><span class="price-original">₹1,499</span><span class="price-sale">₹999</span></div>
+      <button class="product-add" onclick="addToCart()">Add to cart</button>
+    </div>
+    <div class="product-card">
+      <div class="product-img">B<div class="product-badge">New</div></div>
+      <div class="product-author">Jorge Luis Borges</div>
+      <div class="product-name">Ficciones</div>
+      <div class="product-price">₹1,599</div>
+      <button class="product-add" onclick="addToCart()">Add to cart</button>
+    </div>
+    <div class="product-card">
+      <div class="product-img">B</div>
+      <div class="product-author">Ottessa Moshfegh</div>
+      <div class="product-name">My Year of Rest and Relaxation</div>
+      <div class="product-price">₹1,199</div>
+      <button class="product-add" onclick="addToCart()">Add to cart</button>
+    </div>
+    <div class="product-card">
+      <div class="product-img">B<div class="product-badge">New</div></div>
+      <div class="product-author">Haruki Murakami</div>
+      <div class="product-name">Kafka on the Shore</div>
+      <div class="product-price">₹1,399</div>
+      <button class="product-add" onclick="addToCart()">Add to cart</button>
+    </div>
+    <div class="product-card">
+      <div class="product-img">B</div>
+      <div class="product-author">Mary Oliver</div>
+      <div class="product-name">Devotions: The Selected Poems of Mary Oliver</div>
+      <div class="product-price">₹1,799</div>
+      <button class="product-add" onclick="addToCart()">Add to cart</button>
+    </div>
+    <div class="product-card">
+      <div class="product-img">B<div class="product-badge">Bestseller</div></div>
+      <div class="product-author">Yuval Noah Harari</div>
+      <div class="product-name">Sapiens: A Brief History of Humankind</div>
+      <div class="product-price">₹1,999</div>
+      <button class="product-add" onclick="addToCart()">Add to cart</button>
+    </div>
+    <div class="product-card">
+      <div class="product-img">B</div>
+      <div class="product-author">Patti Smith</div>
+      <div class="product-name">Just Kids</div>
+      <div class="product-price">₹1,499</div>
+      <button class="product-add" onclick="addToCart()">Add to cart</button>
+    </div>
+  </div>
+</div>
+
+<div class="features-strip">
+  <div class="strip-item"><div class="strip-icon">📦</div><div class="strip-title">Free delivery</div><div class="strip-desc">On all orders above ₹1,499</div></div>
+  <div class="strip-item"><div class="strip-icon">📚</div><div class="strip-title">Curated selection</div><div class="strip-desc">Handpicked literary gems</div></div>
+  <div class="strip-item"><div class="strip-icon">📖</div><div class="strip-title">Premium editions</div><div class="strip-desc">Hardcovers, special prints</div></div>
+  <div class="strip-item"><div class="strip-icon">📦</div><div class="strip-title">Secure packaging</div><div class="strip-desc">Books arrive pristine every time</div></div>
+</div>
+
+<div class="testimonial">
+  <div class="stars">★★★★★</div>
+  <div class="testimonial-quote">"Verse & Prose has completely transformed my reading experience. The quality of their editions is unmatched, and their curation speaks to my love for literature."</div>
+  <div class="testimonial-author">Rohan Desai — Verified reader</div>
+</div>
+
+<div class="newsletter">
+  <div class="newsletter-title">Join the literary circle</div>
+  <p class="newsletter-sub">Exclusive previews, author interviews, and rare edition announcements — delivered monthly to your inbox.</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="your@email.com"/>
+    <button>Subscribe</button>
+  </div>
+</div>
+
+<footer>
+  <div>
+    <div class="footer-brand">Verse & Prose</div>
+    <p class="footer-desc">A bookstore for readers who appreciate literary depth, aesthetic excellence, and the timeless value of great writing.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Shop</h4>
+    <ul>
+      <li><a href="#products">New Arrivals</a></li>
+      <li><a href="#collections">Collections</a></li>
+      <li><a href="#fiction">Fiction</a></li>
+      <li><a href="#non-fiction">Non-fiction</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Info</h4>
+    <ul>
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#journal">Journal</a></li>
+      <li><a href="#stockists">Stockists</a></li>
+      <li><a href="#events">Events</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Help</h4>
+    <ul>
+      <li><a href="#shipping">Shipping</a></li>
+      <li><a href="#returns">Returns</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 Verse & Prose</span>
+  <span>Privacy · Terms · Credits</span>
+</div>
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <div class="cart-title">Your collection</div>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody">Your cart is empty.<br/>Add something beautiful to read.</div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+    <button class="checkout-btn">Proceed to checkout</button>
+  </div>
+</div>
+
+<script>
+let cartItems=0,cartValue=0;
+function toggleCart(){
+  document.getElementById('cartPanel').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+function addToCart(){
+  cartItems++;
+  cartValue+=Math.floor(Math.random()*800+499);
+  document.getElementById('cartCount').textContent=cartItems;
+  document.getElementById('cartTotal').textContent='₹'+cartValue.toLocaleString('en-IN');
+  document.getElementById('cartBody').innerHTML='<div style="text-align:left;width:100%">'+cartItems+' item'+(cartItems>1?'s':'')+' in your collection.</div>';
+  toggleCart();
+}
+document.querySelectorAll('.filter-btn').forEach(btn=>{btn.addEventListener('click',function(){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')})});
+</script>
+
+</body>
+</html>
